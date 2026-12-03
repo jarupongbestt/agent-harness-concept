@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
+- Move Development orchestration into the required `development-workflow`
+  Skill. A short bootstrap routes plain-language Development requests and
+  continuations to the Skill before work begins. Questions, status, and
+  general work keep their direct routes.
+- Preserve the Plan approval gate, run continuity, phase ordering, and
+  specialist Skill assignments. Explicit standalone `open` and `ship`
+  requests still load the `pr` Skill directly. Code repair during `ship`
+  follows Development and the existing approval rules.
+- Document how adapters map the workflow to a verified native load mechanism
+  for full adoption and scope the coordinator for selected-role setups.
+  Shorten the README and add a quick start.
+
 ## [0.6.0] - 2026-11-26
 
 - Add `frontend-ui` as an opt-in extension for existing Builder and Reviewer

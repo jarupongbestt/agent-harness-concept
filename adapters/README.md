@@ -89,7 +89,8 @@ native subagents, agent sessions, or equivalent isolated execution contexts.
 
 | Portable capability | Adapter responsibility |
 |---|---|
-| Main Agent bootstrap | Map the bootstrap contract into the target platform's native startup mechanism. [`../AGENTS.md`](../AGENTS.md) is source material only; it is never a target path to copy or load literally. |
+| Main Agent bootstrap | Map request routing, language, and role scope into the target platform's native startup mechanism. Use [`../AGENTS.md`](../AGENTS.md) as source material and discover the target destination independently. |
+| Development workflow | For full adoption, map the [workflow skill](../skills/development-workflow/SKILL.md) and the bootstrap's required load to independently verified target mechanisms. |
 | Read files | Map to the platform's file-reading mechanism |
 | Write files | Map to scoped editing tools |
 | Delegate | Spawn or invoke isolated role subagents |
@@ -107,6 +108,39 @@ homes and ownership; a general documentation area is not an implicit learning or
 run home. Never guess unresolved destinations or create missing ones without
 applicable approval. Curation grants no general project-documentation write
 permission or authority to silently revise requirements.
+
+## Development workflow mapping
+
+For full-workflow adoption, map two responsibilities. The bootstrap classifies
+new requests and continuations and keeps direct conversation, status, and
+general work outside Development. The
+[`development-workflow` skill](../skills/development-workflow/SKILL.md) carries
+orchestration, including approved run state, specialist dispatch, recovery,
+and Finalize. Materialize that single local definition at the discovered native
+skill destination or use an approved supported translation of the separate
+load. Reuse an existing equivalent only with verified evidence. Include or
+translate required policy, role, and artifact references in the approved map,
+rewriting links for their chosen homes. This source repository's direct file
+read supplies no evidence of target-native registration or enforcement.
+
+Require the bootstrap to load the workflow successfully before any Development
+dispatch or project edit on each new request or continuation, without requiring
+the user to name the skill. Its absence or unreadability blocks Development
+without a fallback. A host lacking a verified load or an approved supported
+translation cannot complete full-workflow adoption. Preserve native delegation
+or report the host limitation as the workflow requires.
+
+Record the exact bootstrap and workflow destinations and load mechanism in the
+existing concept and file maps. In [native post-write verification](#native-post-write-verification),
+use effective bootstrap instructions and evidence of the workflow body actually
+loading through that mechanism. A skill listing or file existence alone
+cannot verify the load. Preserve the same-run approval, next authorized stage,
+and blocker behavior when mapping the continuation path.
+
+For selected roles, project only the coordinator work their scope requires.
+Planner plus Builder requires a minimal Main Agent coordinator with the
+approval gate. This dependency installs neither the full workflow skill nor
+unselected roles or capabilities.
 
 ## Skill source resolution
 
@@ -156,7 +190,7 @@ translated, referenced, and omitted assets with reasons; rewrite or remove proje
 links. Illustrative ADR, log, and layout assets need not be copied. Checker maintainer
 tests are not automatically created, run, or copied by workflow adoption. Required
 failed or unavailable checks remain `blocked`. Do not copy the example knowledge tree.
-Canonical bootstrap and role instructions retain retrieval and final-write check
+Canonical workflow and role instructions retain retrieval and final-write check
 rules even when a compatible upstream context-engineering skill is selected.
 
 For all other skills, follow their local defaults and optional method mappings
@@ -207,8 +241,9 @@ effective instructions for the chosen host version and operating mode.
 
 Use a verified explicit skill load, native role/scope restriction, or approved
 native translation that supplies guidance only to a matching invocation. Keep
-the source projection blocks and skill bodies out of persistent bootstrap and
-role prompts. If the extension is absent, remove all extension prompt clauses,
+the source projection blocks from the Development workflow skill and role
+prompts, and optional method bodies, out of persistent instructions and global
+preloads. If the extension is absent, remove all extension prompt clauses,
 references, and assets from the target projection. In an opted-in target, the
 Main Agent can route the Builder using the approved slice handoff and review
 using concrete actual diff evidence. The Reviewer independently confirms UI
@@ -240,6 +275,9 @@ Select `pr` independently; neither full-workflow nor Main Agent selection implie
 it. The [canonical policy](../SPEC.md#optional-pr-capability) and
 [skill](../skills/pr/SKILL.md) own the procedure. Map one skill with `open`/`ship`
 action text, not a new role, lifecycle stage, built-in command, or mandatory CLI.
+For selected actions, map explicit user requests in ordinary language to the
+verified PR load independently of the Development route. Leave this routing
+out of projections that do not select `pr`.
 Include/translate its required `references/open.md` and `references/ship.md`,
 inspect recursive links, and rewrite or reference canonical contracts under the
 existing source-resolution rules.

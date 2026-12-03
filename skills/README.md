@@ -45,7 +45,8 @@ selection adds no mandatory per-task screening, field, checklist, scan, report,
 specialist invocation, gate, or universal loading. Main Agent coordinates normally;
 Verifier runs existing approved checks. The existing roles, test handoffs, and
 `action: none` no-stage rule remain authoritative. A full audit needs separately
-approved scope. See the [canonical map](../AGENTS.md#canonical-role-to-skill-map).
+approved scope. See the
+[canonical role-to-skill map](development-workflow/SKILL.md#canonical-role-to-skill-map).
 
 `human-readable-communication` guides the Main Agent's user-facing presentation.
 Short messages use the bootstrap policy; specialist English artifacts keep their
@@ -65,6 +66,20 @@ Artifact schemas are contracts, not required per-role skills. Read
 [`../schemas/artifacts.md`](../schemas/artifacts.md) directly. The existing
 `harness-artifacts` definition is retained only as an optional adapter
 translation reference; it is not assigned to every artifact-producing role.
+
+## Development workflow skill
+
+[`development-workflow`](development-workflow/SKILL.md) coordinates the full
+plan-first workflow. The bootstrap routes Development requests and continuations
+to its required load. The skill holds the orchestration, role map, and handoff
+rules. The role methods above retain their own triggers.
+
+Full-workflow adoption materializes this single local definition through a
+verified native skill load or approved supported translation. Selected-role
+coordinators only use the guidance needed by their role scope. For source,
+reference, and verification decisions, see the
+[provenance record](origins.md#development-workflow-source) and
+[adapter mapping](../adapters/README.md#development-workflow-mapping).
 
 ## Optional capabilities
 
@@ -159,7 +174,7 @@ translated, referenced, and omitted assets with reasons; rewrite or remove proje
 links. Illustrative ADR, log, and layout assets need not be copied. Checker maintainer
 tests are not automatically created, run, or copied by workflow adoption. Required
 failed or unavailable checks remain `blocked`. Do not copy the example knowledge tree.
-Canonical bootstrap and role instructions retain retrieval and final-write check
+Canonical workflow and role instructions retain retrieval and final-write check
 rules even when a compatible upstream context-engineering skill is selected.
 
 For the chosen `SKILL.md`, recursively inspect linked files and references.
@@ -173,10 +188,11 @@ must be changed to comply, record a `local_adaptation` and its upstream
 influence. Never materialize both the upstream and local definition of one
 method.
 
-Materialize only skills needed by selected roles and capabilities. A required
-or conditional role mapping determines which methods are in scope; conditional
-triggers control use, not installation. The full workflow includes knowledge
-management and its skills automatically. A partial scope may select knowledge
+Materialize only skills needed by selected roles and capabilities, including
+`development-workflow` for full adoption. A required or conditional role mapping
+determines which role methods are in scope. Conditional triggers control when
+an adopted method loads. The full workflow includes knowledge management and
+its skills automatically. A partial scope may select knowledge
 management independently; selected roles outside that capability may omit
 `knowledge-base` with an explicit outside-scope reason. This is an adoption
 boundary, not a per-run opt-in. For Codex, a verified native destination may be
@@ -184,8 +200,8 @@ boundary, not a per-run opt-in. For Codex, a verified native destination may be
 for Claude Code, it may be `.claude/skills/<name>/SKILL.md`. These are examples,
 not defaults: use only destinations verified for the actual host. If a host has
 no native skill mechanism, obtain approval for a translation into a supported
-native mechanism or explicitly omit the method as unsupported; do not silently
-use a local definition as a substitute. Never silently substitute a different
-source or method, and do not leave prompts referring to a method that was
-omitted or cannot be loaded. The role-to-skill map in
-[`../AGENTS.md`](../AGENTS.md) is canonical.
+native mechanism or explicitly omit the method as unsupported. Lack of native
+skill support does not authorize a local fallback. A missing verified load or
+approved translation for `development-workflow` blocks full adoption. Never
+silently substitute a different source or method, and do not leave prompts
+referring to a method that was omitted or cannot be loaded.

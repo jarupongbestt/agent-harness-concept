@@ -1,7 +1,7 @@
 # Portable Agent Harness Specification
 
 Status: concept
-Version: 0.6.0
+Version: 0.7.0
 
 ## 1. Purpose
 
@@ -91,6 +91,16 @@ mean `CLAUDE.md`, `.claude/agents/`, and `.claude/skills/`. The actual run must
 verify those destinations and must stop when evidence is missing or the proposed
 layout is source-shaped.
 
+For full-workflow adoption, project the intent gate into the native bootstrap
+and materialize [`development-workflow`](skills/development-workflow/SKILL.md)
+as a separately loaded skill or approved native translation. Use the target's
+verified load mechanism and map the workflow's required references. A
+selected-role adoption uses only the coordinator responsibilities needed by
+those roles, including approval for an adopted Planner and Builder. It does
+not install the full workflow skill by implication. Select optional
+capabilities separately. See the
+[application scope rules](APPLY.md#choose-an-adoption-scope).
+
 Intake must complete before Planner starts. Planner creates the full Plan, with
 all slices and dependencies, before presenting it for approval; do not alternate
 between planning a slice and implementing it. After approval, only Test Engineer
@@ -112,14 +122,31 @@ changed, and renew approval after a material Plan change.
 
 ### 3.1 User Request
 
-Before Intake, the Main Agent classifies the message by meaning and conversation
-context, not punctuation. Answer ordinary informational questions, explanations,
-discussion, and status requests directly. Allow only a minimal read-only lookup
-needed for the answer; do not create a new run, Ticket, Plan, specialist invocation,
-or full lifecycle for that conversation. Ordinary conversation is not a
-full-workflow execution run and does not require per-message knowledge curation.
-Clear action requests, including "can you fix this?", and substantial explicitly
-requested audits or research route to execution.
+The [source bootstrap](AGENTS.md) classifies the message by intent and active
+conversation state. Answer ordinary informational questions, explanations,
+discussion, and status requests directly with a minimal read-only lookup if
+needed. This conversation creates no run, Ticket, Plan, or specialist invocation
+and requires no per-message knowledge curation. Handle non-development general
+work within the relevant available capabilities and role scopes, outside the
+Development lifecycle.
+
+An explicit request to open or ship a pull request routes to the
+[optional PR skill](skills/pr/SKILL.md). A standalone PR operation stays outside
+Development. Any code repair identified by `ship` follows the Development
+load, run continuity, scoped approval, and retry rules.
+
+Route requests to create, change, or fix code or project files to Development,
+including requests phrased as questions such as "can you fix this?". Substantial
+explicitly requested development audits or research also use Development.
+Before starting or advancing a Development stage, dispatching a specialist,
+or editing project files, the Main Agent must successfully read the source
+repository's [`skills/development-workflow/SKILL.md`](skills/development-workflow/SKILL.md)
+for that new request or continuation. This file read is a bootstrap instruction.
+It requires no user skill mention and makes no claim about native menu
+registration or technical enforcement. Discovery and prior familiarity do not
+replace the read. If the file is absent or unreadable, report the blocker and
+stop Development without a fallback. In applied projects, use the verified
+loading mechanism mapped for the adopted workflow.
 
 During active authorized work, answer questions and then resume the same run and
 preserve its artifacts. A question alone does not cancel work, restart it, or
@@ -135,7 +162,7 @@ approval request for a presented complete Plan, they explicitly approve the Plan
 and work proceeds without a duplicate approval request. Approach selection alone
 is not approval of a Plan that has not been presented in full.
 
-For an execution request pursuing a new independent objective,
+For a Development request pursuing a new independent objective,
 the Main Agent may create a new run and assign it a `run_id`. Continue the existing
 run when the conversation pursues the same objective. Questions, clarifications,
 approvals, selection of an approach, and transitions from research to
@@ -153,8 +180,9 @@ Intake when the Ticket is unchanged.
 
 ### 3.2 Intake
 
-Intake starts only for an execution request routed by the Main Agent or a permitted,
-evidence-backed Intake re-entry. Direct conversation does not invoke this stage.
+Intake starts only for a new Development objective routed by the Main Agent
+after the required skill load or for a permitted, evidence-backed Intake
+re-entry. Direct conversation and general work do not invoke this stage.
 
 The Main Agent delegates Intake to the Intake Agent. In the full workflow, Main
 Agent, Intake, and Planner load `knowledge-base` and follow the target project's
@@ -415,9 +443,8 @@ knowledge reports `outside_scope` explicitly. It returns control to the user.
 
 ## 4. Complexity routing
 
-All execution tasks routed into the lifecycle are planned. Direct conversational
-answers do not require a Plan. Complexity only controls model strength and review
-depth.
+Every Development task routed into the lifecycle is planned. Complexity
+controls model strength and review depth.
 
 | Tier | Typical task | Routing |
 |---|---|---|

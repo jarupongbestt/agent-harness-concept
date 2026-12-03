@@ -56,6 +56,7 @@ it does not establish authorship, origin, equivalence, or compatibility.
 
 | Skill | Origin type | Origin source(s) | What this harness keeps |
 |---|---|---|---|
+| `development-workflow` | Synthesized | [Agent Harness bootstrap](../AGENTS.md) and [portable specification](../SPEC.md), with historical [template-harness](https://github.com/jarupongbestt/template-harness) and [knowledge-base](https://github.com/jarupongbestt/knowledge-base) influence | The former bootstrap's full development orchestration and role map, loaded separately on the Development route |
 | `context-engineering` | Adapted | [template-harness](https://github.com/jarupongbestt/template-harness) | Small, role-specific contexts and distilled state in the Main Agent |
 | `specification` | Synthesized | [template-harness](https://github.com/jarupongbestt/template-harness); requirements-engineering practice | Tickets and acceptance criteria that can be checked |
 | `clarification` | Synthesized | [template-harness](https://github.com/jarupongbestt/template-harness); interview and idea-refinement practice | Resolve material ambiguity; use concise interviewing and refine rough ideas only as needed |
@@ -83,6 +84,24 @@ it does not establish authorship, origin, equivalence, or compatibility.
 | `data-pipelines` | Domain extension | Project-specific | Optional domain capability; no portable source is prescribed |
 | `cloud-infrastructure` | Domain extension | Project-specific | Optional domain capability; no portable source is prescribed |
 | `observability` | Domain extension | Project-specific | Optional domain capability; no portable source is prescribed |
+
+## Development workflow source
+
+[`development-workflow`](development-workflow/SKILL.md) is the single local
+definition extracted from this repository's former development bootstrap.
+It has no upstream candidate. Resolve the selected source's full commit SHA,
+access date, compatibility, and linked reference dispositions at application
+time using the registry in [`harness.yaml`](../harness.yaml).
+
+For full-workflow adoption, include, translate, or reference the required
+specification, stage and retry policy, role guidance, and artifact contracts
+in verified, approved locations. Rewrite the bootstrap's load directive and
+projected references for the target. Keep only selected and applicable
+optional-capability guidance. The source file is a file-reading entrypoint in
+this repository. Use the
+[adapter mapping](../adapters/README.md#development-workflow-mapping) to verify
+the target's load. Selected-role coordinators project only the responsibilities
+needed for their scope.
 
 ## Frontend UI methods
 

@@ -149,10 +149,11 @@ and [pinned sources and assets](skills/origins.md#frontend-ui-methods) to map on
 the methods for the adopted roles and selected options.
 
 Use the `<!-- apply:frontend-ui begin -->` and `<!-- apply:frontend-ui end -->`
-blocks in the source bootstrap and prompts as projection boundaries. When the
-extension is off, exclude each complete block and all other UI extension
-clauses, references, and assets from the target. Compare that projection with
-the core from the same harness revision. When the extension is selected, map the
+blocks in the source [Development workflow skill](skills/development-workflow/SKILL.md)
+and role prompts as projection boundaries. When the extension is off, exclude
+each complete block and all other UI extension clauses, references, and assets
+from the target. Compare that projection with the core from the same harness
+revision. When the extension is selected, map the
 routing policy to a discovered native mechanism and supply relevant block text,
 method bodies, and references only to matching invocations. Keep them out of
 persistent instructions and global preloads. The application instructions and
@@ -197,7 +198,7 @@ specify one:
 
 | Scope | Includes | Does not imply |
 |---|---|---|
-| Full workflow | Lifecycle, specialist roles, artifacts, approval, verification, and knowledge management with post-review assessment and retention; run-state storage when required | Copying this repository's directory layout or every optional capability |
+| Full workflow | Bootstrap routing, separately loaded Development workflow, specialist roles, artifacts, approval, verification, and knowledge management with post-review assessment and retention; run-state storage when required | Copying this repository's directory layout or selecting optional capabilities |
 | Selected capability | Only the named capability, such as knowledge management | Installing lifecycle stages, agents, or run-state storage |
 | Selected roles | Only the named roles and their required contracts/skills | Installing unrelated roles or the full lifecycle |
 
@@ -207,7 +208,23 @@ Record every unselected or omitted item with a reason such as user choice,
 existing equivalent, or unsupported host feature. Do not silently expand scope.
 When the user selects Planner plus Builder/Implementer, include only the minimal
 Main Agent coordinator needed to route their work and enforce the approval gate;
-explain this dependency and do not install other lifecycle roles by implication.
+explain this dependency. Keep every selected-role coordinator within the adopted
+scope and leave the full Development workflow skill and unrelated roles out of
+that projection.
+
+For full-workflow adoption, map the intent gate into the target's native startup
+instructions and materialize the single local
+[`development-workflow` definition](skills/development-workflow/SKILL.md) as the
+separate Development workflow skill. Reuse an equivalent only when discovery
+verifies it, or translate the workflow into an approved supported native
+mechanism if needed. Record the exact destination, load mechanism, and mapped
+contract references before approval. The bootstrap must require a successful
+load for each new Development request and continuation before specialist
+dispatch or project edits. The load needs no user skill mention. Missing or
+unreadable workflow instructions block Development without a fallback. If
+there is no verified load mechanism or approved supported translation, full
+adoption is blocked. See the [adapter mapping](adapters/README.md#development-workflow-mapping).
+
 Full-workflow adoption includes knowledge management automatically: Main Agent,
 Intake, and Planner use configured navigation and `knowledge-base`, and after
 review the Knowledge Curator assesses every run and retains eligible durable
@@ -275,8 +292,10 @@ When the user asks to apply this harness:
    adapt, or explicitly migrate; they are not a reason to duplicate them.
 2. Read this repository's [`AGENTS.md`](AGENTS.md), [`SPEC.md`](SPEC.md), adapter
    requirements, role prompts, artifact contracts, and skill provenance registry
-   as source material for translation. Do not treat any source path as a path to
-   copy into the target.
+   as source material for translation. Read the
+   [Development workflow skill](skills/development-workflow/SKILL.md) for full
+   adoption or the applicable coordinator guidance for selected roles. Do not
+   treat any source path as a path to copy into the target.
 3. Inventory relevant concepts, existing equivalents, and record homes after
    discovery, without yet proposing target writes. Identify capability and role
    dependencies that affect the user's requested scope.
@@ -316,11 +335,11 @@ When the user asks to apply this harness:
    when supported.
 7. Translate or selectively reuse the role prompts and skills named in the map;
    do not copy this concept's example paths blindly. Select only the skills
-   required or conditionally mapped to selected roles and the skills needed by
-   selected capabilities; a conditional invocation trigger controls when a role
-   uses a skill, not whether it is installed. Do not install skills for
-   unselected roles or capabilities. For each selected skill, use exactly one
-   definition and follow its `harness.yaml` materialization policy: the three
+   required or conditionally mapped to selected roles, the Development workflow
+   skill for full adoption, and the skills needed by selected capabilities.
+   Conditional invocation triggers govern use of an adopted skill. Do not install
+   skills for unselected roles or capabilities. For each selected skill, use
+   exactly one definition and follow its `harness.yaml` materialization policy: the three
    direct candidates
    (`context-engineering`, `test-driven-development`, and
    `doubt-driven-development`) default to the
@@ -373,7 +392,8 @@ When the user asks to apply this harness:
 
    If the host has no native skill mechanism, get approval for a translation
    into a supported native mechanism or explicitly omit the skill as
-   unsupported; do not silently use a local definition as a substitute. Never
+   unsupported, subject to the full-workflow load requirement above. Do not
+   silently use a local definition as a substitute. Never
    substitute a different source or method silently. Do not leave prompts
    referring to an unavailable or omitted skill. A catalog row without a source
    definition is an adapter error and must be reported, not silently skipped.
@@ -389,8 +409,8 @@ When the user asks to apply this harness:
    created, run, or copied into the target. Illustrative ADR, log, and layout assets
    may remain references or be omitted with a reason. Do not leave projected links
    dangling or copy the example tree.
-   Preserve canonical role retrieval and final-write check obligations even when
-   upstream context-engineering is selected.
+   Preserve the canonical workflow and role retrieval and final-write check
+   obligations even when upstream context-engineering is selected.
 
 8. Connect the target project's knowledge base for every full-workflow adoption
    and for partial adoption that includes knowledge management. Preserve and use
@@ -422,6 +442,8 @@ When the user asks to apply this harness:
    complete evidence. If native verification cannot be completed or evidence
    fails, mark the affected record `unknown` or `blocked`, stop before additional
    target writes, and report the run as blocked without claiming success.
+   For full workflow, verify the bootstrap route and actual load using the
+   adapter's [Development workflow mapping](adapters/README.md#development-workflow-mapping).
    For the adopted conditional core methods, follow the adapter's
    [mapping evidence requirements](adapters/README.md#conditional-core-skill-mapping).
    For selected `pr` actions, include the adapter's PR acceptance evidence; official
@@ -492,6 +514,8 @@ in the approved map. The following are capability examples, not a mandatory file
 list or one-file-per-role layout:
 
 - a platform bootstrap or integration with the target's existing instructions;
+- a separately loaded Development workflow skill or approved native translation
+  for full-workflow adoption;
 - specialist delegation for each required role, using the host's native mechanism;
 - role guidance adapted from [`prompts/`](prompts) when the target needs it;
 - mappings for the portable skills in [`skills/README.md`](skills/README.md) when

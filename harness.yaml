@@ -1,4 +1,4 @@
-version: "0.6.0"
+version: "0.7.0"
 name: portable-agent-harness
 
 application:
@@ -16,6 +16,8 @@ application:
     record_unselected_and_omitted: true
     record_dependencies: true
     planner_and_implementer_require_minimal_main_agent_coordinator: true
+    full_workflow_requires_development_workflow_skill: true
+    selected_role_coordinator_installs_development_workflow_skill: false
     full_workflow_includes_knowledge_management: true
     knowledge_only_installs_lifecycle_or_agents: false
     knowledge_only_requires_models_or_run_state: false
@@ -46,6 +48,7 @@ application:
               review-animations: actual_diff_materially_changes_motion
         projection:
           source_block: 'apply:frontend-ui'
+          main_agent_source: skills/development-workflow/SKILL.md
           when_unselected: omit_all_ui_prompt_clauses_references_and_assets
           when_selected: load_relevant_clauses_methods_and_references_per_invocation
           backend_only_invocation: no_ui_clauses_method_bodies_or_references
@@ -212,6 +215,7 @@ main_agent:
   bootstrap_role: source_repository_bootstrap
   bootstrap_target_destination: null
   bootstrap_target_destination_policy: independently_discovered_and_approved
+  # Compatibility alias for the bootstrap, not the Development workflow body.
   prompt: AGENTS.md
   prompt_role: source_repository_bootstrap
   prompt_target_destination: null
@@ -232,9 +236,27 @@ main_agent:
       creates_new_run_ticket_plan_or_specialist_invocation: false
       enters_full_lifecycle: false
       requires_per_message_knowledge_curation: false
-    execution:
-      includes: [clear_action_requests, action_phrased_as_question, substantial_explicitly_requested_audits_or_research]
+    optional_pr:
+      trigger: explicit_user_request_for_pr_open_or_ship
+      procedure_source: pr.procedure
+      standalone_enters_development: false
+      code_repair: development_with_existing_scope_approval_and_run_continuity
+    general_work:
+      includes: [non_development_requests]
+      route: relevant_available_capability_and_role_scope
+      enters_full_lifecycle: false
+    development:
+      includes: [code_or_project_file_changes, development_action_phrased_as_question, substantial_explicitly_requested_development_audits_or_research]
       action_question_example: "can you fix this?"
+      skill_load:
+        skill: development-workflow
+        required_for: [new_development_request, development_continuation]
+        required_before: [development_stage_start_or_advance, development_stage_dispatch, project_edits]
+        source_repository_mechanism: successful_direct_read_of_local_definition
+        target_mechanism: independently_discovered_verified_and_approved
+        user_skill_mention_required: false
+        discovery_or_prior_familiarity_satisfies_load: false
+        missing_or_unreadable: blocked_without_fallback
       new_independent_objective: route_to_intake
       continuation: advance_next_authorized_stage_in_existing_run
     active_authorized_run:
@@ -562,6 +584,7 @@ skills:
   materialization_source_registry: materialization_policy.registry_entries
   # Source availability only; selected roles/capabilities determine materialization.
   definitions:
+    - development-workflow
     - context-engineering
     - specification
     - clarification
@@ -604,6 +627,19 @@ skills:
         - artifact_contracts
       if_upstream_body_requires_changes: classify_as_local_adaptation
     registry_entries:
+      development-workflow:
+        materialization_default: local_definition
+        local_definition: skills/development-workflow/SKILL.md
+        source_classification: synthesized
+        selected_by: full_workflow
+        upstream_candidates: []
+        supporting_assets:
+          required: [README.md, SPEC.md, harness.yaml, adapters/README.md, schemas/artifacts.md]
+          inspect_recursive_links: true
+          required_assets_may_be_translated_to_approved_native_destinations: true
+          inventory_dispositions: [included, translated, referenced, omitted]
+          require_disposition_reasons_and_rewritten_or_removed_projected_links: true
+          disposition_reference: skills/origins.md#development-workflow-source
       impeccable:
         materialization_default: local_definition
         local_definition: skills/impeccable/SKILL.md

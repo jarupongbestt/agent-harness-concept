@@ -17,8 +17,14 @@ the proposed setup before editing files.
 
 ## Workflow
 
-The Main Agent answers ordinary questions directly and delegates execution
-requests through these stages.
+The Main Agent answers ordinary questions and status directly and handles
+general work through the relevant available capabilities. For a Development
+request or continuation, [`AGENTS.md`](AGENTS.md) requires a successful read
+of the local [`development-workflow` skill](skills/development-workflow/SKILL.md)
+before the Main Agent dispatches a specialist or edits project files. In this
+source repository, that is a file-reading instruction. An absent or unreadable
+skill blocks Development. Applied projects map the workflow to a verified,
+approved load mechanism.
 
 1. **Intake and planning.** Intake turns the request into a Ticket. The Planner
    uses it to write the complete Plan.
@@ -44,6 +50,7 @@ Select these capabilities separately from the full workflow.
 ## Reference
 
 - [Workflow rules and policies](SPEC.md)
-- [Main Agent and delegation instructions](AGENTS.md)
+- [Main Agent bootstrap and request routing](AGENTS.md)
+- [Development orchestration and role methods](skills/development-workflow/SKILL.md)
 - [Platform adapter requirements](adapters/README.md)
 - [Artifact formats](schemas/artifacts.md)
