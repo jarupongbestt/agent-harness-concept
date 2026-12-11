@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-11
+
+- Default to standalone Core in [Apply](APPLY.md) and make Bot platform
+  selection explicit.
+- Use the existing discovery and approval process for the coding agent, the
+  selected Bot platform, and their native handoff.
+- Add an [Orca Apply guide](integrations/orca/APPLY.md) for permissions and
+  native verification. Keep Dev dispatch inactive until worker publication
+  restrictions are verified on the target installation.
+
 ## [0.7.0] - 2026-12-03
 
 - Move Development orchestration into the required `development-workflow`

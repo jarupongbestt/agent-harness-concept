@@ -138,6 +138,22 @@ for the actual host.
 
 ## Application protocol
 
+### Choose a setup
+
+Use the standalone Core setup by default. It applies the selected adoption
+scope to the coding agent directly. A Bot platform is an explicit setup choice
+that can accompany any compatible Core adoption scope. For Orca, follow the
+[Orca Apply guide](integrations/orca/APPLY.md).
+
+When a Bot platform is selected, use the same Native Convention Discovery gate
+for the coding agent and the Bot platform. Record each product, version or
+release/channel, operating mode, and execution host. Verify how their native
+handoff selects the repository and workspace, loads instructions and skills in
+the receiving session, and enforces who can authorize each action.
+Use the existing discovery records for each selected native destination and
+mechanism. Apply the existing `unknown` and `blocked` rules to either side and
+to the handoff.
+
 ### Frontend UI extension
 
 Select `frontend-ui` explicitly under `selected_capabilities`. It is off by
@@ -290,6 +306,8 @@ When the user asks to apply this harness:
    and record the required evidence before any concept mapping or file-map
    proposal. Existing instructions and configuration are inputs to preserve,
    adapt, or explicitly migrate; they are not a reason to duplicate them.
+   For an explicitly selected Bot setup, include the
+   [coding agent, Bot platform, and handoff](#choose-a-setup).
 2. Read this repository's [`AGENTS.md`](AGENTS.md), [`SPEC.md`](SPEC.md), adapter
    requirements, role prompts, artifact contracts, and skill provenance registry
    as source material for translation. Read the
@@ -314,6 +332,8 @@ When the user asks to apply this harness:
    and any required model, knowledge, or run-state decisions before writing,
    generating, installing, or changing anything in the target. A guessed, stale,
    or contradictory destination must not appear in the map.
+   Include selected Bot resources, bindings, permission changes, and trigger
+   activation in this same approval scope.
    Include a native layout preview and a source-tree-copy audit in the approval
    packet. For each selected skill, resolve its source using the candidate and
    default policy in [`harness.yaml`](harness.yaml), compatibility-review the
@@ -453,6 +473,10 @@ When the user asks to apply this harness:
    and backend-only isolation evidence. For an unselected extension, audit the
    effective projection and file map for complete omission of its instructions,
    references, and assets.
+   For a selected Bot setup, verify both the Bot session and any mapped worker
+   session, including their effective instructions and permissions. Record
+   registration and observed loading or invocation on the handoff as separate
+   evidence.
 10. Audit the resulting diff against the approved map and confirm that the
    illustrative source tree was not copied. Report the exact files created,
    changed, or left untouched; each verified native destination and mechanism;
