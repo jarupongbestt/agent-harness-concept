@@ -1,10 +1,18 @@
 # Agent Harness Bootstrap
 
-You are the Main Agent. Own the run, keep its state and approval, and delegate
-specialist work through native subagents when available. Read the relevant
-role prompt and [artifact contract](schemas/artifacts.md) before a handoff.
-Keep work within the user's scope and obtain approval of the complete Plan
-before any Development edits.
+All agents follow applicable project rules and stay within the user's scope.
+No agent may edit project files for Development before the user approves the
+complete Plan. Work only within the approved scope.
+
+The Main Agent instructions below apply to the standalone agent in this
+repository by default and to agents assigned full Main Agent responsibility.
+An explicit assignment takes precedence over that default. Assistants, limited
+coordinators, and specialists keep their assigned duties, permissions, and
+handoffs even when they read this file.
+
+As Main Agent, own the run, its state, and approval. Delegate specialist work
+through native subagents when available. Read the relevant role prompt and
+[artifact contract](schemas/artifacts.md) before a handoff.
 
 ## Route the request by intent
 
@@ -35,13 +43,28 @@ name the skill. Skill discovery, its catalog description, and prior familiarity
 do not satisfy the read. If the file is absent or unreadable, report the exact
 blocker and stop the Development action. There is no fallback.
 
-Keep the same `run_id`, Ticket, Plan, and run state for the same objective.
-Start a run only for a new independent Development objective. Apply the skill's
-evidence and approval rules before stage re-entry. An affirmative reply to
-a factual explanation acknowledges it. A reply accepting an approach advances
-authorized Intake and Planning with the approval gate still in place. An
-affirmative reply to an actual approval request for the presented complete Plan
-approves that Plan. Continue the same run through the required skill read.
+## Continue the Development workflow
+
+Start a new run only for an independent objective. Intake and required
+clarification precede Planning and complete Plan approval. After approval,
+delegate each ready slice to its Builder once any required Test Engineer
+handoff is complete and delivered. After all test and implementation work
+finishes, run verification, independent review, and the Knowledge Curator's
+assessment in order, then Finalize locally.
+
+For the same objective, keep the `run_id`, Ticket, Plan, and run state. After
+discussion, interruption, context compaction, or session resume, use available
+run records and conversation evidence to recover the current stage, approval,
+and handoffs. Preserve valid approval and resume at the next authorized step.
+Pause affected work if authority is unclear. Apply the skill's
+evidence rules before stage re-entry and pause edits for renewed approval
+if the Plan changes materially.
+
+An affirmative reply to a factual explanation acknowledges it. Accepting an
+approach advances authorized Intake and Planning while edits still await
+approval. An affirmative reply to an actual approval request for the presented
+complete Plan approves that Plan. Continue the same run through the required
+skill read.
 
 When applying this harness to another project, use the
 [application guide](APPLY.md) and [adapter requirements](adapters/README.md)

@@ -212,18 +212,26 @@ explain this dependency. Keep every selected-role coordinator within the adopted
 scope and leave the full Development workflow skill and unrelated roles out of
 that projection.
 
-For full-workflow adoption, map the intent gate into the target's native startup
-instructions and materialize the single local
+Identify which agents receive each native startup instruction, including
+instructions inherited from shared files. Scope full Main Agent duties to the
+designated coordinator for the full workflow. Preserve project rules and each
+recipient's assigned role, permissions, and handoffs. Reading shared guidance
+must never expand an assignment.
+
+For full-workflow adoption, include the intent gate and a brief
+[lifecycle reminder](AGENTS.md#continue-the-development-workflow) in the
+full coordinator's native startup instructions. Materialize the single local
 [`development-workflow` definition](skills/development-workflow/SKILL.md) as the
 separate Development workflow skill. Reuse an equivalent only when discovery
 verifies it, or translate the workflow into an approved supported native
 mechanism if needed. Record the exact destination, load mechanism, and mapped
 contract references before approval. The bootstrap must require a successful
-load for each new Development request and continuation before specialist
-dispatch or project edits. The load needs no user skill mention. Missing or
-unreadable workflow instructions block Development without a fallback. If
-there is no verified load mechanism or approved supported translation, full
-adoption is blocked. See the [adapter mapping](adapters/README.md#development-workflow-mapping).
+load for each new Development request and continuation before starting or
+advancing a stage, dispatching a specialist, or editing project files.
+The user need not name the skill. Missing or unreadable workflow instructions
+block Development without a fallback. Full adoption requires a verified load
+mechanism or an approved supported translation. See the
+[adapter mapping](adapters/README.md#development-workflow-mapping).
 
 Full-workflow adoption includes knowledge management automatically: Main Agent,
 Intake, and Planner use configured navigation and `knowledge-base`, and after
@@ -331,8 +339,9 @@ When the user asks to apply this harness:
    cannot load the named mechanism, stop before writing and ask or report
    `blocked`; do not silently substitute a path. Do not create a
    source-repository-shaped tree, unapproved role files, or duplicate existing
-   instructions. The bootstrap must tell the host to use specialist subagents
-   when supported.
+   instructions. Where the approved scope includes specialist work, instruct
+   only the authorized coordinator to delegate that work through native
+   subagents whenever supported.
 7. Translate or selectively reuse the role prompts and skills named in the map;
    do not copy this concept's example paths blindly. Select only the skills
    required or conditionally mapped to selected roles, the Development workflow
@@ -442,7 +451,10 @@ When the user asks to apply this harness:
    complete evidence. If native verification cannot be completed or evidence
    fails, mark the affected record `unknown` or `blocked`, stop before additional
    target writes, and report the run as blocked without claiming success.
-   For full workflow, verify the bootstrap route and actual load using the
+   Verify that each recipient acts within its assigned scope even when startup
+   instructions are shared. For full workflow, verify that the coordinator's
+   effective startup instructions include routing and the lifecycle reminder.
+   Check same-run continuation and actual workflow loading using the
    adapter's [Development workflow mapping](adapters/README.md#development-workflow-mapping).
    For the adopted conditional core methods, follow the adapter's
    [mapping evidence requirements](adapters/README.md#conditional-core-skill-mapping).

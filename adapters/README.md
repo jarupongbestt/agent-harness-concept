@@ -83,9 +83,10 @@ here—stop before approval and return a failed source-tree-copy audit. Translat
 role prompts into the host's native agent or skill format, or reference them as
 source material without copying them.
 
-Each adapter must define how to perform these capabilities. **Delegation is
-required by the portable design**: the adapter must map the specialist roles to
-native subagents, agent sessions, or equivalent isolated execution contexts.
+Map only capabilities within the approved scope. For adopted specialist work,
+require only the authorized coordinator to delegate through native subagents,
+agent sessions, or equivalent isolated contexts whenever supported. Report
+any host limitation. Shared instructions alone grant no delegation authority.
 
 | Portable capability | Adapter responsibility |
 |---|---|
@@ -111,9 +112,17 @@ permission or authority to silently revise requirements.
 
 ## Development workflow mapping
 
+Map startup instructions by who receives them. If the host shares instructions
+across roles, make full Main Agent duties conditional on that assignment.
+Keep common project rules in force. In native post-write verification, check
+that the coordinator exercises only the adopted authority and delegated agents
+follow their own scope and handoffs without taking over the run.
+
 For full-workflow adoption, map two responsibilities. The bootstrap classifies
 new requests and continuations and keeps direct conversation, status, and
-general work outside Development. The
+general work outside Development. Include a brief
+[lifecycle reminder](../AGENTS.md#continue-the-development-workflow) in the
+full coordinator's startup instructions. The
 [`development-workflow` skill](../skills/development-workflow/SKILL.md) carries
 orchestration, including approved run state, specialist dispatch, recovery,
 and Finalize. Materialize that single local definition at the discovered native
@@ -123,19 +132,24 @@ translate required policy, role, and artifact references in the approved map,
 rewriting links for their chosen homes. This source repository's direct file
 read supplies no evidence of target-native registration or enforcement.
 
-Require the bootstrap to load the workflow successfully before any Development
-dispatch or project edit on each new request or continuation, without requiring
-the user to name the skill. Its absence or unreadability blocks Development
-without a fallback. A host lacking a verified load or an approved supported
-translation cannot complete full-workflow adoption. Preserve native delegation
-or report the host limitation as the workflow requires.
+For every new Development request and continuation, require the bootstrap to
+load the workflow successfully before starting or advancing a stage, dispatching
+a specialist, or editing project files. The user need not name the skill.
+Missing or unreadable instructions block Development without a fallback.
+Full adoption requires a verified load mechanism or an approved supported
+translation. Preserve native delegation or report the host limitation as the
+workflow requires.
 
 Record the exact bootstrap and workflow destinations and load mechanism in the
 existing concept and file maps. In [native post-write verification](#native-post-write-verification),
-use effective bootstrap instructions and evidence of the workflow body actually
-loading through that mechanism. A skill listing or file existence alone
-cannot verify the load. Preserve the same-run approval, next authorized stage,
-and blocker behavior when mapping the continuation path.
+confirm that the full coordinator receives the routing rules and lifecycle
+reminder at startup. Verify that the workflow body actually loads through the
+mapped mechanism. A skill listing or file existence alone
+cannot verify the load. Check that after an interruption or context compaction
+the coordinator uses available run, stage, approval, and handoff evidence to
+resume the same run at the next authorized step. Preserve valid approval,
+pause affected work when authority is unclear, and require renewed approval
+before edits under a materially changed Plan.
 
 For selected roles, project only the coordinator work their scope requires.
 Planner plus Builder requires a minimal Main Agent coordinator with the

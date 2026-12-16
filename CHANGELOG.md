@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-16
+
+- Clarify that agents keep their assigned roles and permissions when they
+  share startup instructions. Only the designated Main Agent owns the run.
+- Explain how to resume the same run after an interruption or context
+  compaction. Use available approval and handoff evidence to continue at
+  the next authorized step.
+- Require adapters to map and verify startup instructions by role. For
+  full adoption, check the coordinator's lifecycle reminder, workflow
+  loading, and ability to resume the same run.
+
 ## [0.7.0] - 2026-12-03
 
 - Move Development orchestration into the required `development-workflow`
