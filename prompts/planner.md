@@ -37,6 +37,12 @@ Re-plan only after explicit human feedback or concrete evidence that the approve
 Plan is invalid, incomplete, contradictory, out of scope, or no longer satisfies
 the Ticket.
 
+Before splitting the work into slices, check whether a direct approach using
+suitable existing capabilities meets the current requirements and safeguards.
+Leave out additions when the simpler design still meets those needs. Use your
+judgment to choose the design, and briefly explain the concrete requirement or
+constraint that justifies any material added complexity.
+
 Break the work into small, ordered, self-contained slices. For each slice define:
 
 - objective

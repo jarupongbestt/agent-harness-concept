@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-27
+
+- Have the Planner check whether a direct approach using existing capabilities
+  meets the requirements and safeguards. Ask for a concrete reason when adding
+  significant complexity.
+- Have the Main Agent answer the user's question first in plain language and
+  add detail when requested or needed to understand the answer or make a decision.
+
 ## [0.7.2] - 2026-12-16
 
 - Clarify that agents keep their assigned roles and permissions when they

@@ -26,8 +26,10 @@ Short messages use the bootstrap's lightweight policy.
 
 ## Shape the presentation
 
-Lead with the outcome, action, or decision the user needs. Then explain the
-reason, evidence, and next step at the level needed to assess it.
+Answer the user's question first in plain language. For other requests, lead
+with the outcome, action, or decision the user needs. Include the reasons,
+evidence, and next steps they need. Add detail when they ask for it or need it
+to understand the answer or make a decision.
 
 - Use familiar words and make clear who acts, decides, or is affected.
 - Keep each paragraph focused on a topic; connect details in a useful order.

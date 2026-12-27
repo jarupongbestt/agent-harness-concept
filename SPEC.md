@@ -1,7 +1,7 @@
 # Portable Agent Harness Specification
 
 Status: concept
-Version: 0.7.2
+Version: 0.7.3
 
 ## 1. Purpose
 
