@@ -1,11 +1,14 @@
 # Knowledge Navigation Example
 
-This is the startup entry for the included example, not a target-project default.
-It holds navigation, not task history or domain facts.
+This flat example uses its startup entry as the index. Applied projects use
+their own approved knowledge configuration.
 
-## Entry points
+## Navigation Hints
 
-- [Domain index](domain/index.md) — internal, derived, and raw categories.
+No navigation hints yet.
+
+## Reference material
+
 - [Templates](_template/index.md) — field shapes and ADR structure.
 - [Illustrations](_example/index.md) — non-authoritative worked examples.
 - [Action log](log.md) — only for historical, audit, contradiction, or lint needs.
@@ -13,11 +16,12 @@ It holds navigation, not task history or domain facts.
 
 ## Retrieval rule
 
-Read this startup entry → matching domain index `## Navigation Hints` → relevant
-topic → focused `source_refs` before broader searches. Do not scan the whole tree.
-Record the reason and evidence for a narrow expansion if navigation is absent,
-stale, contradictory, or insufficient. Applied projects keep their discovered
-paths and domain indexes; they do not inherit this directory layout.
+Read the configured startup entry and use its `## Navigation Hints` if it
+serves as the matching index. Otherwise, follow the configured route to the
+matching index and use its hints. Continue to the relevant topic and focused
+`source_refs` before broader searches. If navigation is absent, stale,
+contradictory, or insufficient, record the reason and evidence for a narrow
+expansion.
 
 ## Retention rule
 

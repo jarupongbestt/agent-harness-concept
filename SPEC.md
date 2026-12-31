@@ -1,7 +1,7 @@
 # Portable Agent Harness Specification
 
 Status: concept
-Version: 0.7.3
+Version: 0.7.4
 
 ## 1. Purpose
 
@@ -188,12 +188,13 @@ The Main Agent delegates Intake to the Intake Agent. In the full workflow, Main
 Agent, Intake, and Planner load `knowledge-base` and follow the target project's
 configured or existing knowledge navigation entry before defining scope and plans.
 The same rule applies to partial adoption that includes knowledge management;
-partial scopes without it may explicitly omit this dependency. `knowledge/main.md`
-is this repository's example path, not a target-project default. Intake consults the
-target's configured action log only when historical activity, contradictions,
-recurring failures, audit, or lint context is relevant. It identifies the change
-type, scope, acceptance criteria, risk, confidence, and whether clarification is
-required.
+partial scopes without it may explicitly omit this dependency. Use the
+[knowledge adoption procedure](APPLY.md#knowledge-management-adoption) to
+configure a target's entry. `knowledge/main.md` opens this repository's example.
+Intake consults the target's configured action log only when historical activity,
+contradictions, recurring failures, audit, or lint context is relevant. It
+identifies the change type, scope, acceptance criteria, risk, confidence, and
+whether clarification is required.
 
 Intake completes its Ticket before Planner starts. The Main Agent resolves any
 critical clarification before dispatching Planner. If an answer changes the
@@ -665,12 +666,15 @@ and history requirements.
 
 ## Knowledge retrieval and integrity
 
-In knowledge-enabled scope, Main Agent, Intake, and Planner retrieve from the
-configured startup entry, matching index Navigation Hints, relevant topic, and
-focused source_refs before broader searches. Missing, stale, contradictory, or
-insufficient navigation permits only a reasoned, recorded narrow expansion.
-Hints are a `Task | Target` table with existing local page/category links, or the
-explicit empty state `No navigation hints yet.`; do not invent domain indexes.
+In knowledge-enabled scope, Main Agent, Intake, and Planner read the configured
+startup entry before broader searches. Use its `## Navigation Hints` if it
+serves as the matching index. Otherwise, follow the configured route to the
+matching index and use its hints. Continue to the relevant topic and focused
+`source_refs`. Missing, stale, contradictory, or insufficient navigation
+permits only a narrow expansion with a recorded reason and supporting evidence.
+Hints use a `Task | Target` table with existing local page or category links.
+Use `No navigation hints yet.` only for a genuinely empty index. Avoid inventing
+domain indexes.
 
 The knowledge-base method defines typed YAML topic metadata, reference handling,
 category protection, and explicit classification. Documentation and ADRs is the

@@ -1,4 +1,4 @@
-version: "0.7.3"
+version: "0.7.4"
 name: portable-agent-harness
 
 application:
@@ -972,6 +972,18 @@ knowledge:
   management_is_independently_selectable: true
   eligible_learning_requires_retention_in_approved_configured_system: true
   missing_paths_or_write_rules: blocked_never_invent_layout
+  adoption:
+    protocol: APPLY.md#knowledge-management-adoption
+    reuse_compatible_existing_entry: true
+    proposed_new_markdown_startup_filename: main.md
+    alternative_new_entry_requires: [verified_target_equivalent, explicit_approval]
+    flat_layout_supported: true
+    new_domain_requires: target_evidence_of_stable_project_boundary
+    exclude_source_examples_from_project_knowledge: true
+    layout_audit_requires: [startup_route, justified_placement, write_and_protection_rules, applicable_checks]
+    verify_effective_route_and_final_state_including_zero_write_reuse: true
+    missing_or_failed_required_verification: blocked
+    when_outside_scope: no_knowledge_files_integration_or_checks
   record_boundaries:
     policy: SPEC.md#documentation-knowledge-and-run-artifacts
     declarative_policy_only: true
@@ -993,6 +1005,7 @@ knowledge:
     ordinary_project_docs_inherit_knowledge_metadata_by_topic_or_location: false
   startup_navigation_roles: [main_agent, intake, planner]
   retrieval_order: [configured_startup, matching_index_navigation_hints, relevant_topic, focused_source_refs]
+  startup_can_serve_as_matching_index: true
   broader_scan_requires_recorded_reason: absent_stale_contradictory_or_insufficient_navigation
   navigation_hints:
     heading: Navigation Hints
@@ -1017,16 +1030,11 @@ knowledge:
     action_log: discovered_or_explicitly_approved_or_none
   source_repository_example:
     root: knowledge/
-    domain_root: knowledge/domain/
-    domain_root_is_target_default: false
     startup_reads:
       - knowledge/main.md
     optional_reads:
       - knowledge/log.md
     run_state: .harness/runs/
-    internal_learning_folder: domain/self/
-    external_compilation_folder: domain/derived/
-    raw_external_material_folder: domain/sources/
     templates_folder: _template/
     examples_folder: _example/
     require_lint_after_update: true

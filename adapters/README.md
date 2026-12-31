@@ -110,6 +110,11 @@ run home. Never guess unresolved destinations or create missing ones without
 applicable approval. Curation grants no general project-documentation write
 permission or authority to silently revise requirements.
 
+For knowledge-enabled adoption, follow the
+[knowledge application procedure](../APPLY.md#knowledge-management-adoption).
+Use the existing maps and layout audit to show the exact startup route for
+each adopted consumer, justified placement, category protections, and checks.
+
 ## Development workflow mapping
 
 Map startup instructions by who receives them. If the host shares instructions
@@ -472,6 +477,10 @@ record with `status: verified`, `unknown`, or `blocked`; `exact_native_destinati
 evidence. If native verification cannot be completed or evidence fails, mark the
 affected record `unknown` or `blocked`, stop before additional target writes, and
 do not claim success.
+
+Also verify the [effective knowledge route and final state](../APPLY.md#knowledge-management-adoption)
+when knowledge management is in scope. Record the evidence in the application
+result even when the mapping reuses every destination and writes no files.
 
 The adapter must not redefine the workflow or introduce a different meaning for
 Ticket, Plan, approval, verification, or knowledge provenance. It must not imply

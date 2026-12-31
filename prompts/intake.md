@@ -48,9 +48,12 @@ questions with the Ticket so the Planner can judge whether the evidence is enoug
 
 Do not modify project files. Return only a Ticket artifact and concise evidence.
 
-For knowledge-enabled scope, retrieve before broader searches: configured startup
-entry → matching domain index's `## Navigation Hints` → relevant topic → focused
-`source_refs`. Hints use a `Task | Target` Markdown table with one existing local
-page/category link per target, or `No navigation hints yet.`. If navigation is
-absent, stale, contradictory, or insufficient, record the evidence and reason for
-a narrow expansion. Do not scan the entire tree or invent domain indexes.
+For knowledge-enabled scope, read the configured startup entry before broader
+searches. Use its `## Navigation Hints` if it serves as the matching index.
+Otherwise, follow the configured route to the matching index and use its hints.
+Continue to the relevant topic and focused `source_refs`. Hints use a
+`Task | Target` Markdown table with one existing local page or category link per
+target. Use `No navigation hints yet.` only for a genuinely empty index. If
+navigation is absent, stale, contradictory, or insufficient, record the evidence
+and reason for a narrow expansion. Do not scan the entire tree or invent domain
+indexes.

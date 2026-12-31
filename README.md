@@ -11,9 +11,10 @@ Give your agent a link to this repository and ask it to apply the harness to
 your project. Choose the full workflow, selected roles, or a capability such
 as knowledge management.
 
-Ask the agent to follow the [application guide](APPLY.md). It should inspect
-your project, verify what your platform supports, and get your approval for
-the proposed setup before editing files.
+If you are the agent asked to apply this harness, read and follow the
+[application guide](APPLY.md) before proposing changes to the target project.
+Start with read-only discovery, resolve the requested adoption scope, and get
+explicit approval for the proposed setup before writing any target files.
 
 ## Workflow
 

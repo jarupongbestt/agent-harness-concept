@@ -108,14 +108,15 @@ Full workflow includes knowledge management. Knowledge management can also be
 adopted independently. Knowledge-enabled partial adoption uses the same
 applicable knowledge rules. Main Agent, Intake, and Planner load
 [`knowledge-base`](../knowledge-base/SKILL.md) and read the configured or existing
-startup entry before broader searches. Follow startup entry → matching domain
-index `## Navigation Hints` → relevant topic → focused `source_refs`. Hints use a
-`Task | Target` Markdown table with one existing local page/category link per
-target, or `No navigation hints yet.` If navigation is absent, stale,
-contradictory, or insufficient, record the evidence and reason for a narrow
-expansion. Avoid whole-tree scans and invented domain indexes. Read the configured
-action log only for history, contradictions, recurring failures, audit, or lint
-context.
+startup entry before broader searches. Use its `## Navigation Hints` if it serves
+as the matching index. Otherwise, follow the configured route to the matching
+index and use its hints. Continue to the relevant topic and focused `source_refs`.
+Hints use a `Task | Target` Markdown table with one existing local page or
+category link per target. Use `No navigation hints yet.` only for a genuinely
+empty index. If navigation is absent, stale, contradictory, or insufficient,
+record the evidence and reason for a narrow expansion. Avoid whole-tree scans
+and invented domain indexes. Read the configured action log only for history,
+contradictions, recurring failures, audit, or lint context.
 
 After review, always delegate the durable-learning assessment for full-workflow
 runs and knowledge-enabled partial runs to the

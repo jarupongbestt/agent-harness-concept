@@ -243,8 +243,9 @@ write.
 
 ## Target File Map
 
-The Target File Map is the approved, target-specific projection of the Concept
-Map. It is created only after verified discovery and explicit user approval.
+The Target File Map is the target-specific projection of the Concept Map.
+Prepare and audit the proposed map after verified discovery. The user must
+explicitly approve it before it can authorize target writes.
 
 ```yaml
 file_map_id: file-map-123
@@ -287,8 +288,10 @@ entry has a per-destination `status`, using only `verified`, `unknown`, or
 
 `layout_audit.status` may be `verified` only when the preview is target-native,
 `source_tree_reproduction` is `false`, and no unapproved source-tree path is
-listed. A missing, failed, or unknown layout audit forbids approval with
-`decision: proceed` and forbids target writes.
+listed. For knowledge-enabled adoption, the layout audit also requires the
+[startup route and placement evidence](../APPLY.md#knowledge-management-adoption)
+in the existing inventory and map descriptions. A missing, failed, or unknown
+layout audit forbids approval with `decision: proceed` and forbids target writes.
 
 Unknown or blocked discovery, mapping, or file-map entries forbid approval with
 `decision: proceed` and forbid target writes. Stale, contradictory, or
@@ -920,6 +923,12 @@ loaded, invoked, or enforced. Discovery or mapping with `unknown` or `blocked`
 status also forbids `approval.decision: proceed` and target writes. All existing
 Run Summary fields retain their prior meanings, including `reentry`, `retries`,
 `parallel_groups`, `serialized_conflicts`, and `replan_reasons`.
+
+For knowledge-enabled adoption, include the
+[effective knowledge route and final-state check evidence](../APPLY.md#knowledge-management-adoption)
+in the existing evidence and verification records. Include that evidence for
+applications that reuse all destinations without writes. Missing required
+knowledge verification evidence blocks a completed application.
 
 `knowledge_outcome` is required and uses the Knowledge Outcome contract above.
 Include completed writes in `knowledge_updates`, keeping it consistent with

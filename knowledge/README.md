@@ -21,11 +21,6 @@ knowledge/
 ├── main.md
 ├── log.md
 ├── validation-layout.yaml
-├── domain/
-│   ├── index.md
-│   ├── self/README.md
-│   ├── derived/README.md
-│   └── sources/README.md
 ├── _template/
 │   ├── index.md
 │   ├── self-topic.md
@@ -39,16 +34,18 @@ knowledge/
     └── derived/field-reference.md
 ```
 
-There are no actual domain topics or retained raw sources in this example.
-`domain/` illustrates categories; never invent corresponding target domains.
+The startup demonstrates an empty index. Its separate reference links lead to
+templates and worked examples.
 
 ## Read and write
 
-Main Agent, Intake, and Planner follow [main.md](main.md), matching domain index
-Navigation Hints, a relevant topic, then focused `source_refs` before broader
-searches. If navigation is absent, stale, contradictory, or insufficient, record
-why a narrow expansion is needed. Read [log.md](log.md) only for history,
-contradictions, recurring failures, audit, or lint context.
+Main Agent, Intake, and Planner read the configured startup entry and use the
+hints on that page if it serves as the matching index, as [main.md](main.md)
+does here. Otherwise, they follow the configured route to the matching index
+and use its hints. Continue to a relevant topic and focused `source_refs` before
+broader searches. If navigation is absent, stale, contradictory, or insufficient,
+record the evidence and reason for a narrow expansion. Read [log.md](log.md) only
+for history, contradictions, recurring failures, audit, or lint context.
 
 Retain distinct, evidence-backed reusable discoveries, constraints, qualifications,
 procedures, and recurring failure patterns. Cite canonical documentation and

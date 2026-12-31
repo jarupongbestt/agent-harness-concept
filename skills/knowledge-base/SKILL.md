@@ -33,19 +33,20 @@ or location; configured knowledge records retain the contract below.
 
 ## Retrieve before scanning
 
-Main Agent, Intake, and Planner read the configured startup entry, then the
-matching domain index's `## Navigation Hints`, the relevant topic, and focused
-`source_refs`, before broader project searches. Use hints to constrain scope,
-not as proof that a claim is true. When a page or hint is absent, stale,
-contradictory, or insufficient, record the evidence and reason for a narrow
-expansion. Do not preload the whole knowledge tree or invent domain indexes.
+Main Agent, Intake, and Planner read the configured startup entry before broader
+project searches. Use its `## Navigation Hints` if it serves as the matching
+index. Otherwise, follow the configured route to the matching index and use its
+hints. Use hints to constrain scope, find the relevant topic, and inspect focused
+`source_refs` for evidence. When a page or hint is absent, stale, contradictory,
+or insufficient, record the evidence and reason for a narrow expansion. Do not
+preload the whole knowledge tree or invent domain indexes.
 Read the action log only for history, contradictions, recurring failures, audit,
 or lint context. Read raw sources only when their exact evidence is needed.
 
-A configured domain index keeps navigation concise. Its `## Navigation Hints`
-uses a Markdown table with `Task | Target` columns; each target is one local
-inline link to an existing page or category. `No navigation hints yet.` is the
-explicit empty state. Topic details belong in topic pages.
+A configured index keeps navigation concise. Its `## Navigation Hints` uses a
+Markdown table with `Task | Target` columns and one local inline link to an
+existing page or category per target. Use `No navigation hints yet.` only for a
+genuinely empty index. Topic details belong in topic pages.
 
 ## Choose durable changes
 

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.7.4] - 2026-12-31
+
+- Route repository-link apply requests from Quick start to the application guide.
+- Require an approved knowledge startup route and placement, then verify that
+  agents can follow that route after adoption, including read-only reuse.
+- Replace the bundled domain scaffold with a flat `knowledge/main.md` example.
+  Keep worked examples separate and support target projects with justified domains.
+
 ## [0.7.3] - 2026-12-27
 
 - Have the Planner check whether a direct approach using existing capabilities

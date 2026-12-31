@@ -20,10 +20,8 @@ neither trigger nor exclude it. Load only relevant skill/reference sections.
 Load `knowledge-base` for the full workflow and partial adoption that includes
 knowledge management to navigate only the relevant project knowledge pages.
 Only a partial scope without knowledge may omit it with an outside-scope reason.
-Resolve the target's configured or existing knowledge entry point from its
-instructions or adapter map; do not
-assume `knowledge/main.md`, `knowledge/domain/`, or this repository's example
-tree exists in the target.
+Resolve the target's configured or existing knowledge entry point and layout
+from its instructions or adapter map.
 
 Create an implementation Plan from the Ticket. Read the relevant knowledge pages,
 source references, and test-impact information before reading unrelated project
@@ -112,9 +110,12 @@ retry or escalation concern, not a planning trigger.
 Do not modify project files. Return both a machine-readable Plan and a short,
 plain-language summary for the user.
 
-For knowledge-enabled scope, retrieve before broader searches: configured startup
-entry → matching domain index's `## Navigation Hints` → relevant topic → focused
-`source_refs`. Hints use a `Task | Target` Markdown table with one existing local
-page/category link per target, or `No navigation hints yet.`. If navigation is
-absent, stale, contradictory, or insufficient, record the evidence and reason for
-a narrow expansion. Do not scan the entire tree or invent domain indexes.
+For knowledge-enabled scope, read the configured startup entry before broader
+searches. Use its `## Navigation Hints` if it serves as the matching index.
+Otherwise, follow the configured route to the matching index and use its hints.
+Continue to the relevant topic and focused `source_refs`. Hints use a
+`Task | Target` Markdown table with one existing local page or category link per
+target. Use `No navigation hints yet.` only for a genuinely empty index. If
+navigation is absent, stale, contradictory, or insufficient, record the evidence
+and reason for a narrow expansion. Do not scan the entire tree or invent domain
+indexes.

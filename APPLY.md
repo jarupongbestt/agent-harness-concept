@@ -138,6 +138,60 @@ for the actual host.
 
 ## Application protocol
 
+### Knowledge management adoption
+
+Use this procedure for full workflow and any partial scope that includes
+knowledge management, including standalone adoption. For scopes that exclude
+knowledge management, leave existing knowledge untouched, add no knowledge
+files, integration, or checks, and report `outside_scope` with the reason.
+
+**Discover the target's current setup.** Use the existing inventory and evidence
+to record the knowledge root, exact startup entry, how each adopted consumer
+finds it, and the route from entry to index and topics. Record the applicable
+category ownership, write and protection rules, action log if configured, and
+integrity checks. Mark an absent or unusable entry in the inventory. Reuse a
+compatible existing startup entry under its current name. If a Markdown
+knowledge base needs a new entry, propose `main.md` under the target knowledge
+root in the file map. A verified target equivalent can be used when the user
+explicitly approves it. Get approval for any new or changed location before
+writing.
+
+**Show the actual route and placement in the approval packet.** Map the exact
+startup path and the target instruction or configuration that points each adopted
+consumer to it. The startup may carry `## Navigation Hints` itself or link to a
+matching index that carries them. Preview the route to real topic pages or the
+explicit `No navigation hints yet.` state of a genuinely empty index. Record
+approved write and protection rules and how applicable checks will run.
+
+Keep related topics as pages within the simplest compatible layout. A flat layout
+can use its startup page as the index. For each new domain, cite target evidence
+of a stable boundary such as a subsystem, responsibility, or owner. Reject a
+domain justified only by a topic name, heading, or source example, including an
+unjustified catch-all folder. Give any approved illustrative assets explicit
+example or template classifications and keep them outside real topic routes.
+Keep canonical project documents and run artifacts in their approved homes.
+Cite canonical documents with `source_refs` when retaining distinct,
+evidence-backed learning.
+
+Use the existing Target File Map and layout audit for this evidence. A missing
+or unresolved startup route, unsupported domain placement, or source-example
+structure or content projected as project knowledge fails that audit. Apply
+the same rules to an existing application and get approval for any repair
+before changing its target files.
+
+**Verify the applied setup.** Even if reuse results in zero writes, follow the
+effective instructions for each adopted consumer to the configured startup
+entry, the matching hints, and a representative real topic. Verify an empty
+route against the actual absence of topics for that index. Check the resulting
+placement and protection rules against the approved map and run applicable
+integrity checks on the final state. If you use the optional reference checker,
+classify a startup page that carries hints only under `index_files`. A
+routing-only startup page goes under `navigation_files`. Record the route and
+verification evidence in the existing result, including the check outcomes.
+Checker output alone cannot establish that consumers can follow the route or
+that placement fits the project. Missing or failed required evidence or checks
+block the application.
+
 ### Frontend UI extension
 
 Select `frontend-ui` explicitly under `selected_capabilities`. It is off by
@@ -306,7 +360,9 @@ When the user asks to apply this harness:
    treat any source path as a path to copy into the target.
 3. Inventory relevant concepts, existing equivalents, and record homes after
    discovery, without yet proposing target writes. Identify capability and role
-   dependencies that affect the user's requested scope.
+   dependencies that affect the user's requested scope. Use the
+   [knowledge inventory requirements](#knowledge-management-adoption) when
+   knowledge management is in scope.
 4. Confirm the adoption scope (full workflow, selected capabilities, and/or
    selected roles) only if the request and inspection do not establish it. Ask
    only for unresolved choices required by that scope, such as how to handle a
@@ -323,8 +379,10 @@ When the user asks to apply this harness:
    generating, installing, or changing anything in the target. A guessed, stale,
    or contradictory destination must not appear in the map.
    Include a native layout preview and a source-tree-copy audit in the approval
-   packet. For each selected skill, resolve its source using the candidate and
-   default policy in [`harness.yaml`](harness.yaml), compatibility-review the
+   packet. When knowledge management is in scope, include its
+   [startup route, placement, and checks](#knowledge-management-adoption) in the
+   map and audit. For each selected skill, resolve its source using the candidate
+   and default policy in [`harness.yaml`](harness.yaml), compatibility-review the
    actual source body, and inspect its required supporting assets before asking
    for approval. The approval packet must name the exact selected source,
    repository, path, resolved full commit SHA, access date, compatibility
@@ -421,23 +479,14 @@ When the user asks to apply this harness:
    Preserve the canonical workflow and role retrieval and final-write check
    obligations even when upstream context-engineering is selected.
 
-8. Connect the target project's knowledge base for every full-workflow adoption
-   and for partial adoption that includes knowledge management. Preserve and use
-   its discovered existing location, navigation, categories, and protection rules.
-   The source repository's `knowledge/domain/`
-   tree is an example of one possible organization, not a default or required
-   destination. If the target has no suitable knowledge system, propose a
-   project-appropriate location and structure and obtain approval before creating
-   it. Configure the curator and skills with the discovered/approved paths;
-   never leave source-example paths hardcoded in target instructions. If
-   a partial scope excludes knowledge management, do not create or modify
-   knowledge files and report `outside_scope` with a reason. Full workflow must
-   configure knowledge management rather than silently omit it. Missing approved
-   paths or write rules block retention; never invent a layout. Report a Knowledge
-   Outcome with reason: `updated` after writes and applicable checks complete,
-   `no_change` after assessment finds no eligible durable learning, or `blocked`
-   with remaining work for missing configuration or failed writes/checks. An
-   empty `knowledge_updates` list alone cannot prove assessment.
+8. For knowledge-enabled adoption, connect the target startup entry and
+   navigation to the adopted consumers using the approved
+   [knowledge map](#knowledge-management-adoption). Preserve the target's
+   discovered or approved categories, protections, and write rules. Preserve
+   the [Knowledge Outcome](schemas/artifacts.md#knowledge-outcome) and applicable
+   read-only and final-write checks. Missing required evidence, approved paths or
+   write rules, failed writes, and failed or unavailable required checks require
+   `blocked` with a reason and concrete `remaining_work`.
 9. Validate the applied adapter, including a native post-write verification that
    the platform actually recognizes, loads, invokes, or enforces each written
    destination and mechanism. File existence alone is not verification. Use the
@@ -451,6 +500,9 @@ When the user asks to apply this harness:
    complete evidence. If native verification cannot be completed or evidence
    fails, mark the affected record `unknown` or `blocked`, stop before additional
    target writes, and report the run as blocked without claiming success.
+   For knowledge-enabled adoption, also verify the
+   [effective knowledge route and final state](#knowledge-management-adoption),
+   including when reusing an existing setup without writes.
    Verify that each recipient acts within its assigned scope even when startup
    instructions are shared. For full workflow, verify that the coordinator's
    effective startup instructions include routing and the lifecycle reminder.
@@ -474,7 +526,8 @@ When the user asks to apply this harness:
    (including the exact destination, mechanism, and `verification_evidence_ref`);
    concept-map omissions and reasons;
    model choices; unsupported host capabilities; any blocked or unverified
-   items; other validation results; and how to start a run.
+   items; other validation results; and how to start a run. For knowledge-enabled
+   adoption, include the effective route and final-state check evidence.
 
 Do not begin implementation work in the target project while performing this
 installation unless the user separately asks for an implementation task.
@@ -534,9 +587,8 @@ list or one-file-per-role layout:
   the target has compatible skill support. The source definitions are the
   corresponding `skills/*/SKILL.md` files, not the catalog alone;
 - knowledge integration for full workflow and partial scopes that include it,
-  using discovered or approved configuration. Use the knowledge contract and its
-  `knowledge/main.md`, `knowledge/log.md`, and domain template/example as source
-  material rather than copying unrelated concept files;
+  using only the files and configuration in the approved
+  [knowledge map](#knowledge-management-adoption);
 - run-state storage only when the target needs persisted execution artifacts and
   the user approves it.
 
