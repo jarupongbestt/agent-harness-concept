@@ -58,6 +58,13 @@ Read existing relevant pages and check equivalent meaning before choosing:
 - Split mixed topics only when focused retrieval improves and links survive.
 - Create a page when eligible information has no suitable existing home.
 
+When a topic belongs to a domain evidenced by the target project and grouping
+it there improves retrieval, place it under that domain. If the domain has no
+knowledge folder yet, create the folder and its index within the approved write
+scope. Link the startup entry to the domain index and the index to the topic.
+If the new location requires approval, propose the path and pause the topic
+write until approved.
+
 Keep distinct discoveries, constraints, qualifications, procedures, and recurring
 failure patterns that will help future work, including supported learning about
 architecture, conventions, integration, security, and testing. Reference existing
